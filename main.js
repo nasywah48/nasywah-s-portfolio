@@ -167,3 +167,75 @@ $("#form").onsubmit = (e) => {
     : `https://mail.google.com/mail/?view=cm&to=nasywahnnh08@gmail.com&su=Pesan%20dari%20portofolio&body=${text}`;
   window.open(url, "_blank");
 };
+
+// ===== Hilangkan semua emoji =====
+{
+  const clean = (root) => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n = root.nodeType === 3 ? root : walker.nextNode();
+    while (n) {
+      n.nodeValue = n.nodeValue.replace(/[\p{Extended_Pictographic}\u200D\uFE0F]/gu, (c) => (c === "©" ? c : ""));
+      n = walker.nextNode();
+    }
+  };
+  clean(document.body);
+  new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach(clean)))
+    .observe(document.body, { childList: true, subtree: true });
+}
+
+// ===== Interaktif di semua section =====
+// Judul section teracak saat disentuh
+$$(".title").forEach((title) => {
+  const text = title.textContent;
+  let timer;
+  title.onpointerenter = () => {
+    clearInterval(timer);
+    let step = 0;
+    timer = setInterval(() => {
+      title.textContent = [...text].map((c, i) => (i < step ? c : "ABCDEFGHJKLMNPRSTUVXZ"[Math.floor(Math.random() * 21)])).join("");
+      if (step++ >= text.length) clearInterval(timer);
+    }, 45);
+  };
+});
+
+// Menu menyala sesuai section yang dilihat
+const spy = new IntersectionObserver((items) => items.forEach((item) => {
+  if (!item.isIntersecting) return;
+  $$("nav a").forEach((a) => a.classList.toggle("text-red-700", a.hash === "#" + item.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+$$("section[id]").forEach((s) => spy.observe(s));
+
+// Tombol dan link "magnet"
+$$("nav a, footer a, .filter, #form button[value]").forEach((el) => {
+  el.style.display = "inline-block";
+  el.onpointermove = (e) => {
+    const r = el.getBoundingClientRect();
+    el.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.25}px ${(e.clientY - r.top - r.height / 2) * 0.4}px`;
+  };
+  el.onpointerleave = () => (el.style.translate = "");
+});
+
+// Cari sertifikat
+{
+  const search = document.createElement("input");
+  search.placeholder = "Cari sertifikat...";
+  search.className = "mb-6 w-full border-b-4 border-neutral-900 bg-transparent py-2 text-xl outline-none";
+  search.oninput = () => $$("#certList li").forEach((li) => {
+    li.hidden = !li.textContent.toLowerCase().includes(search.value.toLowerCase());
+  });
+  $("#certList").before(search);
+}
+
+// Klik di mana saja: riak lingkaran
+addEventListener("click", (e) => {
+  const dot = document.createElement("span");
+  dot.className = "pointer-events-none fixed z-[80] -ml-4 -mt-4 size-8 rounded-full border-4 border-red-600";
+  dot.style.left = e.clientX + "px";
+  dot.style.top = e.clientY + "px";
+  document.body.append(dot);
+  dot.animate([{ scale: 0.3, opacity: 1 }, { scale: 4, opacity: 0 }], 500).onfinish = () => dot.remove();
+});
+
+// Marquee berhenti saat disentuh
+$("#marquee").onpointerenter = (e) => (e.target.style.animationPlayState = "paused");
+$("#marquee").onpointerleave = (e) => (e.target.style.animationPlayState = "running");

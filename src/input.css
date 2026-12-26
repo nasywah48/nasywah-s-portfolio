@@ -35,3 +35,16 @@
   .error { @apply mt-2 hidden -rotate-1 bg-yellow-200 px-3 py-1 font-hand text-xl shadow; }
   .field.invalid { @apply border-red-600 bg-red-50; }
 }
+
+body { transition: background-color .4s, color .4s; }
+.dark body {
+  background-color: #141414;
+  background-image: linear-gradient(#2a2a2a 1px, transparent 1px), linear-gradient(90deg, #2a2a2a 1px, transparent 1px);
+}
+.dark { --color-white: #232323; --color-neutral-900: #f5f3ee; }
+.dark nav { background: #141414ee; }
+.dark .note, .dark .bg-yellow-100, .dark .bg-yellow-200, .dark .bg-red-700, .dark .bg-green-700 {
+  --color-white: #fff;
+  --color-neutral-900: #171717;
+}
+.dark .note, .dark .bg-yellow-100, .dark .bg-yellow-200 { color: #171717; }
