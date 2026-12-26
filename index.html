@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nasywah | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link href="src/output.css" rel="stylesheet">
+</head>
+<body class="overflow-x-hidden font-body text-neutral-900">
+  <div id="progress" class="fixed left-0 top-0 z-[70] h-1.5 w-0 bg-red-600"></div>
+  <div id="glow" class="pointer-events-none fixed inset-0 z-40 mix-blend-soft-light"></div>
+  <div id="ring" class="pointer-events-none fixed left-0 top-0 z-[60] -ml-5 -mt-5 size-10 rounded-full border-2 border-red-600 shadow-[0_0_35px_12px_#dc262666]"></div>
+
+    <nav class="fixed top-0 z-50 flex w-full flex-wrap justify-center gap-6 bg-[#f7f5ef]/90 py-3 font-hand text-2xl underline">
+    <a href="#about">About</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+    </nav>
+
+    <header id="hero" class="relative flex min-h-screen flex-col items-center justify-center gap-8 px-6 py-24">
+    <div class="relative -mb-4 -rotate-3 text-center font-hand">
+        <p class="-rotate-2 bg-red-700 px-8 py-2 font-hand text-5xl font-bold text-white shadow-lg">Nasywah Nabilah</p>    
+        <svg class="mx-auto h-5 w-64" viewBox="0 0 260 20" fill="none">
+    </svg>
+    </div>
+    <h1 id="logo" class="text-center font-display text-[22vw] uppercase leading-[0.95] md:text-[13rem]">PORT<br>FOLIO</h1>
+    <p class="font-hand text-3xl"><span id="typing"></span>|</p>
+    <div class="flex flex-wrap justify-center gap-6">
+      <div data-drag class="note -rotate-6 bg-yellow-200 md:absolute md:left-[8%] md:top-[22%]"><span class="pin bg-red-600"></span><b>Web Dev</b><br>Laravel, Tailwind, JS</div>
+      <div data-drag class="note rotate-3 bg-sky-200 md:absolute md:bottom-[14%] md:left-[11%]"><span class="pin bg-blue-700"></span><b>Mobile Dev</b><br>Flutter, Dart, Firebase</div>
+      <div data-drag class="note rotate-6 bg-amber-100 md:absolute md:right-[8%] md:top-[28%]"><span class="pin bg-red-600"></span><b>UI/UX</b><br>Figma, prototype</div>
+      <div data-drag class="note -rotate-3 bg-white md:absolute md:bottom-[12%] md:right-[11%]"><span class="pin bg-blue-700"></span><b>Status</b><br>Siap PKL Juli 2027</div>
+    </div>
+  </header>
+
+  <div class="-rotate-2 scale-105 overflow-hidden bg-neutral-900 py-3 text-white">
+    <div id="marquee" class="flex w-max animate-marquee font-display text-3xl uppercase"></div>
+  </div>
+
+  <section id="about" class="section reveal">
+    <h2 class="title">About me</h2>
+    <div class="card -rotate-1">Siswi Rekayasa Perangkat Lunak di SMK IDN Bogor. Aku membangun website dan aplikasi mobile, dari desain di Figma sampai jadi kode yang berjalan.</div>
+    <div id="stats" class="mt-8 grid grid-cols-3 gap-4 text-center"></div>
+  </section>
+
+  <section id="projects" class="section">
+    <h2 class="title">Projects</h2>
+    <div class="mb-8 flex flex-wrap gap-3">
+      <button class="filter active" data-filter="all">Semua</button>
+      <button class="filter" data-filter="Web">Web</button>
+      <button class="filter" data-filter="Mobile">Mobile</button>
+      <button class="filter" data-filter="Awal">Awal Belajar</button>
+    </div>
+    <div id="projectList" class="grid gap-8 md:grid-cols-3"></div>
+  </section>
+
+  <section id="certificates" class="section reveal">
+    <h2 class="title">Certificates</h2><ul id="certList" class="grid gap-4 md:grid-cols-2"></ul>
+    <h2 class="title mt-20">Competitions</h2>
+    <ul class="grid gap-4 md:grid-cols-3">
+      <li class="card tilt">Web Design, Techtopia Vol. 2 (2026)</li>
+      <li class="card tilt">Web Design, Informatics Festival Udayana (2026)</li>
+      <li class="card tilt"><a class="underline" href="assets/sertifikat-osi.pdf" target="_blank">🏆 Olimpiade Sains Indonesia (2026) →</a></li>
+    </ul>
+  </section>
+
+<section id="contact" class="min-h-screen w-full scroll-mt-14">
+  <form id="form" novalidate class="grid min-h-screen md:grid-cols-2">
+
+    <div class="flex flex-col justify-center gap-8 bg-white px-8 py-24 md:px-20">
+      <div>
+        <div>
+          <label for="nama" class="font-display text-2xl uppercase">01. Dari siapa?</label>
+          <input id="nama" name="nama" placeholder="Nama kamu" class="field w-full border-b-4 border-neutral-900 py-3 text-xl outline-none transition focus:border-red-700 [&.invalid]:border-red-600 [&.invalid]:bg-red-50">
+        </div>
+        <p class="error mt-2 hidden bg-yellow-200 px-3 py-1 font-hand text-xl"></p>
+      </div>
+
+      <div>
+        <div>
+          <label for="profesi" class="font-display text-2xl uppercase">02. Profesi apa?</label>
+          <input id="profesi" name="profesi" placeholder="HRD, developer, siswa..." class="field w-full border-b-4 border-neutral-900 py-3 text-xl outline-none transition focus:border-red-700 [&.invalid]:border-red-600 [&.invalid]:bg-red-50">
+        </div>
+        <p class="error mt-2 hidden bg-yellow-200 px-3 py-1 font-hand text-xl"></p>
+      </div>
+
+      <div>
+        <div>
+          <label for="pesan" class="font-display text-2xl uppercase">03. Message</label>
+          <textarea id="pesan" name="pesan" rows="5" placeholder="Tulis pesanmu di sini..." class="field w-full resize-none border-b-4 border-neutral-900 py-3 text-xl outline-none transition focus:border-red-700 [&.invalid]:border-red-600 [&.invalid]:bg-red-50"></textarea>
+        </div>
+        <p class="error mt-2 hidden bg-yellow-200 px-3 py-1 font-hand text-xl"></p>
+      </div>
+    </div>
+
+    <div class="flex flex-col justify-center gap-8 bg-red-700 px-8 py-24 text-white md:px-20">
+      <h2 class="font-display text-7xl uppercase leading-none md:text-9xl">Let's<br>talk!</h2>
+      <p class="font-hand text-3xl">Punya info magang, proyek, atau sekadar mau nyapa? Kirim di sini</p>
+      <button value="wa" class="cursor-pointer bg-neutral-900 py-4 font-hand text-3xl shadow-[8px_8px_0_#fff] transition hover:-translate-y-1">Kirim via WhatsApp →</button>
+      <button value="gmail" class="cursor-pointer bg-white py-4 font-hand text-3xl text-neutral-900 shadow-[8px_8px_0_#171717] transition hover:-translate-y-1">Kirim via Gmail →</button>
+    </div>
+
+  </form>
+</section>
+
+<footer class="bg-neutral-900 px-6 py-16 text-center text-white">
+  <p class="mb-6 font-display text-4xl uppercase">Let's connect</p>
+  <div class="flex flex-wrap justify-center gap-6 font-hand text-2xl">
+    <a href="https://www.linkedin.com/in/nasywah-nabilah-693b85386/" target="_blank">LinkedIn</a>
+    <a href="https://wa.me/6281316614522" target="_blank">WhatsApp</a>
+    <a href="mailto:nasywahnnh08@gmail.com">Gmail</a>
+    <a href="https://github.com/nasywah48" target="_blank">GitHub</a>
+    <a href="https://www.instagram.com/nasy_harahap/" target="_blank">IG @nasy_harahap</a>
+    <a href="https://www.instagram.com/nasywah_84" target="_blank">IG @nasywah_84</a>
+  </div>
+  <p class="mt-8 text-sm text-neutral-400">© 2026 Nasywah Nabilah Harahap</p>
+</footer>
+
+<script src="./main.js"></script>
+</body>
+</html>

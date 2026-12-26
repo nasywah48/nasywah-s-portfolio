@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --font-hand: "Caveat", cursive;
+  --font-display: "Anton", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-marquee: marquee 18s linear infinite;
+  @keyframes float { 50% { transform: translateY(-14px); } }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #f7f5ef;
+    background-image: linear-gradient(#e5e2d8 1px, transparent 1px), linear-gradient(90deg, #e5e2d8 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
+
+@layer components {
+  .note { @apply relative w-48 p-4 font-hand text-xl leading-tight shadow-xl cursor-grab select-none touch-none animate-float; }
+  .pin { @apply absolute -top-3 left-1/2 size-6 -translate-x-1/2 rounded-full shadow-md; }
+  .card { @apply bg-white p-6 shadow-lg transition-shadow duration-200; }
+  .section { @apply mx-auto max-w-5xl scroll-mt-16 px-6 py-20; }
+  .title { @apply mb-10 inline-block -rotate-2 bg-neutral-900 px-5 py-2 font-display text-5xl uppercase text-white shadow-[8px_8px_0_#b91c1c]; }
+  .filter { @apply cursor-pointer bg-white px-5 py-1 font-hand text-2xl shadow; }
+  .filter.active { @apply bg-red-700 text-white; }
+}
+
+@layer components {
+  .field { @apply peer w-full border-b-4 border-neutral-900 bg-transparent px-1 pb-2 pt-6 outline-none transition focus:border-red-700; }
+  .label { @apply pointer-events-none absolute left-1 top-0 font-hand text-xl text-red-700 transition-all peer-placeholder-shown:top-5 peer-placeholder-shown:text-2xl peer-placeholder-shown:text-neutral-400 peer-focus:top-0 peer-focus:text-xl peer-focus:text-red-700; }
+  .error { @apply mt-2 hidden -rotate-1 bg-yellow-200 px-3 py-1 font-hand text-xl shadow; }
+  .field.invalid { @apply border-red-600 bg-red-50; }
+}
